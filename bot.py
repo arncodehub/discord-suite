@@ -29,7 +29,7 @@ intents.guilds = True
 bot = commands.Bot(command_prefix='/', intents=intents)
 
 # Bot version
-BOT_VERSION = "2.3.0"
+BOT_VERSION = "2.3.1"
 BOT_OWNER_ID = 807087691522375681  # Set this to your Discord ID for owner commands
 
 # Data storage files
@@ -1421,7 +1421,7 @@ async def synchronize_active_member_roles():
                     try:
                         await member.add_roles(
                             role,
-                            reason=f"Met active threshold ({threshold} msgs)."
+                            reason=f"They started yapping."
                         )
 
                     except Exception as e:
@@ -1438,8 +1438,7 @@ async def synchronize_active_member_roles():
                         try:
                             await broadcast_channel.send(
                                 f"{get_emoji('emoji_active_member_assigned')} `{member.name}` has been assigned "
-                                f"the `{role.name}` role due to meeting "
-                                f"the activity threshold!",
+                                f"the `{role.name}` role by yapping a lot!",
                                 silent=True
                             )
                         except Exception as e:
@@ -1453,8 +1452,7 @@ async def synchronize_active_member_roles():
                         await member.remove_roles(
                             role,
                             reason=(
-                                "User fell below the activity "
-                                "threshold parameters."
+                                "They fell asleep."
                             )
                         )
 
@@ -1472,7 +1470,7 @@ async def synchronize_active_member_roles():
                         try:
                             await broadcast_channel.send(
                                 f"{get_emoji('emoji_active_member_removed')} `{member.name}` lost the "
-                                f"`{role.name}` role due to inactivity.",
+                                f"`{role.name}` role because they fell asleep.",
                                 silent=True
                             )
                         except Exception as e:
