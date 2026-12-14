@@ -29,7 +29,7 @@ intents.guilds = True
 bot = commands.Bot(command_prefix='/', intents=intents)
 
 # Bot version
-BOT_VERSION = "2.3.1"
+BOT_VERSION = "2.4.0"
 BOT_OWNER_ID = 807087691522375681  # Set this to your Discord ID for owner commands
 
 # Data storage files
@@ -1770,6 +1770,8 @@ async def alias_name_autocomplete(
 async def changelog(interaction: discord.Interaction):
     changelog_text = (
         f"{get_emoji('emoji_broadcast_new')} **Suite Bot Changelog**\n\n"
+        "**v2.4.0**\n"
+        "• Make credit entries last 2 weeks instead of 3 weeks\n\n"
         "**v2.3.0**\n"
         "• Added theming commands\n\n"
         "**v2.2.0**\n"
