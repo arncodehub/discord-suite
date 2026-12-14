@@ -558,7 +558,7 @@ def check_expired_entries(guild_id) -> list:
         entry_date = datetime.fromisoformat(entry["date"])
         
         # Shame expires after 7 days, Credit after 21 days
-        expiry_days = 7 if entry_type == "shame" else 21
+        expiry_days = 7 if entry_type == "shame" else 14
         expiry_date = entry_date + timedelta(days=expiry_days)
         
         if current_time > expiry_date:
