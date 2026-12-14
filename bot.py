@@ -557,7 +557,7 @@ def check_expired_entries(guild_id) -> list:
         entry_type = entry.get("type", "shame")
         entry_date = datetime.fromisoformat(entry["date"])
         
-        # Shame expires after 7 days, Credit after 21 days
+        # Shame expires after 7 days, Credit after 14 days
         expiry_days = 7 if entry_type == "shame" else 14
         expiry_date = entry_date + timedelta(days=expiry_days)
         
@@ -676,13 +676,13 @@ def validate_entry_date(specified_date: datetime, entry_type: str) -> tuple[bool
     This function checks if the entry would still be valid (not expired) as of now.
     
     For shame entries: expiry is 7 days after entry date
-    For credit entries: expiry is 21 days after entry date
+    For credit entries: expiry is 14 days after entry date
     
     Returns: (is_valid, adjusted_datetime, error_message)
     """
     # Get current UTC time for comparison
     utc_now = datetime.now(timezone.utc).replace(tzinfo=None)
-    expiry_days = 7 if entry_type == "shame" else 21
+    expiry_days = 7 if entry_type == "shame" else 14
     
     # Calculate expiry
     expiry_date = specified_date + timedelta(days=expiry_days)
@@ -846,7 +846,7 @@ def build_hall_display(guild: discord.Guild, guild_id: int) -> list:
             
             for entry_id, entry in entries_list:
                 entry_date = datetime.fromisoformat(entry["date"])
-                expiry_date = entry_date + timedelta(days=21)
+                expiry_date = entry_date + timedelta(days=14)
                 # Treat stored datetime as UTC when converting to timestamp
                 expiry_timestamp = int(expiry_date.replace(tzinfo=timezone.utc).timestamp())
                 reason = entry.get("reason", "No reason provided")
