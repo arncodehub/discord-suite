@@ -29,7 +29,7 @@ intents.guilds = True
 bot = commands.Bot(command_prefix='/', intents=intents)
 
 # Bot version
-BOT_VERSION = "2.4.0"
+BOT_VERSION = "2.4.1"
 BOT_OWNER_ID = 807087691522375681  # Set this to your Discord ID for owner commands
 
 # Data storage files
@@ -1526,11 +1526,11 @@ async def discord_backup_loop():
 
 @tasks.loop(hours=24)
 async def daily_leaderboard_post():
-    """Posts leaderboards daily at 1pm Pacific time."""
+    """Posts leaderboards daily at midnight Pacific time."""
     try:
-        # Calculate next run time at 1pm Pacific
+        # Calculate next run time at midnight Pacific
         pacific_now = get_pacific_time()
-        target_hour = 13
+        target_hour = 0
         
         # If we're past 1pm, this will run at the next scheduled interval
         # The @tasks.loop will handle scheduling, we just post when called
@@ -1545,17 +1545,17 @@ async def daily_leaderboard_post():
 
 @daily_leaderboard_post.before_loop
 async def before_daily_leaderboard_post():
-    """Wait until 1pm Pacific before starting the loop."""
+    """Wait until midnight Pacific before starting the loop."""
     await bot.wait_until_ready()
     
-    # Calculate time until next 1pm Pacific
+    # Calculate time until next midnight Pacific
     pacific_now = get_pacific_time()
-    target_hour = 13
+    target_hour = 0
     
-    # Create target datetime for today at 1pm
+    # Create target datetime for today at midnight
     target_time = pacific_now.replace(hour=target_hour, minute=0, second=0, microsecond=0)
     
-    # If we're past 1pm today, target tomorrow's 1pm
+    # If we're past midnight today, target tomorrow's midnight
     if pacific_now >= target_time:
         target_time = target_time + timedelta(days=1)
     
